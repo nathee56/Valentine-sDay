@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💫 The Gravity That Pulled Me Out — นทีถึงเตโช</title>
+    <meta name="description" content="Valentine's Day 2026 — จากนทีถึงเตโช">
+
+    <!-- Google Fonts: Prompt (Thai modern thin) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@200;300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { prompt: ['Prompt', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ===== RESET ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: auto;
+            /* we control our own smoothness */
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ===== STARFIELD CANVAS ===== */
+        #starfield {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+        }
+
+        /* ===== NEBULA OVERLAY (for Scene 3 turbulence) ===== */
+        #nebula-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+            background:
+                radial-gradient(ellipse at 30% 40%, rgba(180, 60, 30, 0.12) 0%, transparent 55%),
+                radial-gradient(ellipse at 70% 60%, rgba(200, 80, 40, 0.10) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(120, 40, 80, 0.08) 0%, transparent 45%);
+            transition: opacity 1.5s ease;
+        }
+
+        /* ===== GALAXY OVERLAY (for Scene 4 calm) ===== */
+        #galaxy-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+            background:
+                radial-gradient(ellipse at 50% 50%, rgba(80, 100, 200, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 30% 70%, rgba(100, 60, 180, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 30%, rgba(60, 140, 200, 0.05) 0%, transparent 45%);
+            transition: opacity 2s ease;
+        }
+
+        /* ===== CONTENT LAYER ===== */
+        #scroll-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ===== SCENE PANELS ===== */
+        .scene {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 1.5rem;
+            position: relative;
+        }
+
+        /* ===== GLOWING TEXT ===== */
+        .glow-text {
+            text-shadow:
+                0 0 10px rgba(255, 255, 255, 0.4),
+                0 0 30px rgba(255, 255, 255, 0.15),
+                0 0 60px rgba(255, 255, 255, 0.05);
+        }
+
+        .glow-text-warm {
+            text-shadow:
+                0 0 12px rgba(255, 200, 150, 0.5),
+                0 0 35px rgba(255, 180, 120, 0.2),
+                0 0 70px rgba(255, 150, 80, 0.08);
+        }
+
+        .glow-text-blue {
+            text-shadow:
+                0 0 12px rgba(130, 170, 255, 0.5),
+                0 0 35px rgba(100, 140, 255, 0.2),
+                0 0 70px rgba(80, 120, 255, 0.08);
+        }
+
+        .glow-text-rose {
+            text-shadow:
+                0 0 12px rgba(255, 150, 180, 0.5),
+                0 0 35px rgba(255, 120, 160, 0.2);
+        }
+
+        /* ===== FADE ELEMENTS ===== */
+        .fade-unit {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .fade-unit.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-unit.fade-out {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        /* ===== SPACE PHOTO ===== */
+        .space-photo {
+            max-width: 380px;
+            width: 85%;
+            border-radius: 8px;
+            mask-image: radial-gradient(ellipse 90% 85% at center, black 60%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 90% 85% at center, black 60%, transparent 100%);
+            opacity: 0.92;
+            transition: opacity 0.5s;
+        }
+
+        .space-photo:hover {
+            opacity: 1;
+        }
+
+        /* ===== NEON BUTTON ===== */
+        .neon-btn {
+            position: relative;
+            display: inline-block;
+            padding: 16px 48px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #fff;
+            background: transparent;
+            border: 2px solid rgba(255, 150, 180, 0.7);
+            border-radius: 50px;
+            cursor: pointer;
+            text-shadow: 0 0 10px rgba(255, 150, 180, 0.6);
+            box-shadow:
+                0 0 15px rgba(255, 150, 180, 0.25),
+                inset 0 0 15px rgba(255, 150, 180, 0.08);
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .neon-btn::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 52px;
+            background: linear-gradient(135deg, rgba(255, 150, 180, 0.15), rgba(130, 170, 255, 0.1));
+            z-index: -1;
+            filter: blur(12px);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .neon-btn:hover {
+            border-color: rgba(255, 150, 180, 1);
+            box-shadow:
+                0 0 25px rgba(255, 150, 180, 0.5),
+                0 0 60px rgba(255, 150, 180, 0.2),
+                inset 0 0 20px rgba(255, 150, 180, 0.12);
+            transform: scale(1.05);
+        }
+
+        .neon-btn:hover::before {
+            opacity: 1;
+        }
+
+        /* ===== BUTTON PULSE ATTENTION ===== */
+        .neon-btn-pulse {
+            animation: btn-glow-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes btn-glow-pulse {
+
+            0%,
+            100% {
+                box-shadow:
+                    0 0 15px rgba(255, 150, 180, 0.25),
+                    inset 0 0 15px rgba(255, 150, 180, 0.08);
+                transform: scale(1);
+            }
+
+            50% {
+                box-shadow:
+                    0 0 30px rgba(255, 150, 180, 0.6),
+                    0 0 60px rgba(255, 150, 180, 0.25),
+                    inset 0 0 25px rgba(255, 150, 180, 0.15);
+                transform: scale(1.05);
+            }
+        }
+
+        .btn-hint {
+            animation: hint-bounce 1.5s ease-in-out infinite;
+        }
+
+        @keyframes hint-bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+                opacity: 0.4;
+            }
+
+            50% {
+                transform: translateY(-6px);
+                opacity: 0.7;
+            }
+        }
+
+        /* ===== FINALE MESSAGE ===== */
+        #finale {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            overflow: hidden;
+        }
+
+        #finale.show {
+            display: flex;
+        }
+
+        /* ===== PULSING GLOW BACKGROUND ===== */
+        .finale-glow-container {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity 2.5s ease;
+        }
+
+        .finale-glow-container.active {
+            opacity: 1;
+        }
+
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            will-change: transform, opacity;
+        }
+
+        .glow-orb-1 {
+            width: 60vw;
+            height: 60vw;
+            max-width: 500px;
+            max-height: 500px;
+            background: radial-gradient(circle, rgba(255, 100, 150, 0.22) 0%, transparent 70%);
+            top: 10%;
+            left: 15%;
+            animation: orb-drift-1 8s ease-in-out infinite alternate;
+        }
+
+        .glow-orb-2 {
+            width: 50vw;
+            height: 50vw;
+            max-width: 420px;
+            max-height: 420px;
+            background: radial-gradient(circle, rgba(160, 70, 220, 0.18) 0%, transparent 70%);
+            top: 30%;
+            right: 10%;
+            animation: orb-drift-2 10s ease-in-out infinite alternate;
+        }
+
+        .glow-orb-3 {
+            width: 55vw;
+            height: 55vw;
+            max-width: 460px;
+            max-height: 460px;
+            background: radial-gradient(circle, rgba(255, 150, 200, 0.16) 0%, transparent 70%);
+            bottom: 5%;
+            left: 30%;
+            animation: orb-drift-3 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes orb-drift-1 {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: translate(8vw, 5vh) scale(1.15);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(-5vw, 10vh) scale(0.95);
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes orb-drift-2 {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.6;
+            }
+
+            50% {
+                transform: translate(-10vw, 8vh) scale(1.1);
+                opacity: 0.9;
+            }
+
+            100% {
+                transform: translate(5vw, -6vh) scale(1.05);
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes orb-drift-3 {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: translate(6vw, -8vh) scale(1.2);
+                opacity: 0.85;
+            }
+
+            100% {
+                transform: translate(-8vw, 3vh) scale(0.9);
+                opacity: 0.65;
+            }
+        }
+
+        /* ===== FINALE CONTENT Z-INDEX ===== */
+        #finale>.text-center {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ===== TYPEWRITER CURSOR ===== */
+        .typewriter-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background: rgba(255, 150, 180, 0.8);
+            margin-left: 3px;
+            vertical-align: text-bottom;
+            animation: cursor-blink 0.8s step-end infinite;
+        }
+
+        @keyframes cursor-blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 150, 180, 0.3);
+            border-radius: 2px;
+        }
+
+        /* ===== MUSIC TOGGLE ===== */
+        .music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 150;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 150, 180, 0.4);
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 12px rgba(255, 150, 180, 0.15);
+        }
+
+        .music-toggle:hover {
+            border-color: rgba(255, 150, 180, 0.8);
+            box-shadow: 0 0 20px rgba(255, 150, 180, 0.35);
+            transform: scale(1.1);
+        }
+
+        .music-toggle.playing {
+            border-color: rgba(130, 170, 255, 0.6);
+            box-shadow: 0 0 16px rgba(130, 170, 255, 0.3);
+        }
+
+        /* Bars animation */
+        .music-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 16px;
+        }
+
+        .music-bars span {
+            display: block;
+            width: 3px;
+            background: #fff;
+            border-radius: 1px;
+            animation: bar-bounce 0.8s ease-in-out infinite alternate;
+        }
+
+        .music-bars span:nth-child(1) {
+            height: 6px;
+            animation-delay: 0s;
+        }
+
+        .music-bars span:nth-child(2) {
+            height: 12px;
+            animation-delay: 0.15s;
+        }
+
+        .music-bars span:nth-child(3) {
+            height: 8px;
+            animation-delay: 0.3s;
+        }
+
+        .music-bars span:nth-child(4) {
+            height: 14px;
+            animation-delay: 0.45s;
+        }
+
+        .music-bars.paused span {
+            animation: none;
+            height: 3px;
+        }
+
+        @keyframes bar-bounce {
+            0% {
+                height: 4px;
+            }
+
+            100% {
+                height: 16px;
+            }
+        }
+
+        /* ===== TIME COUNTER ===== */
+        .time-counter {
+            display: flex;
+            gap: 0.6rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .time-unit {
+            text-align: center;
+            min-width: 60px;
+        }
+
+        .time-value {
+            font-size: 2rem;
+            font-weight: 600;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .time-label {
+            font-size: 0.7rem;
+            font-weight: 300;
+            opacity: 0.5;
+            margin-top: 4px;
+            letter-spacing: 0.1em;
+        }
+
+        /* ===== SPLASH SCREEN ===== */
+        #splash {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: opacity 1s ease;
+        }
+
+        #splash.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .splash-star {
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            border-radius: 50%;
+            margin-bottom: 40px;
+            box-shadow: 0 0 10px #fff, 0 0 30px rgba(255, 255, 255, 0.4), 0 0 60px rgba(255, 200, 150, 0.2);
+            animation: pulse-star 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-star {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: scale(1.8);
+                opacity: 1;
+            }
+        }
+
+        .splash-text {
+            font-size: 0.85rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 0.2em;
+            animation: fade-pulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes fade-pulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        /* ===== MOBILE ===== */
+        @media (max-width: 640px) {
+            .scene {
+                padding: 3rem 1.2rem;
+            }
+
+            .space-photo {
+                max-width: 300px;
+                width: 90%;
+            }
+
+            .neon-btn {
+                padding: 14px 36px;
+                font-size: 1.1rem;
+            }
+
+            .music-toggle {
+                top: 12px;
+                right: 12px;
+                width: 38px;
+                height: 38px;
+                font-size: 1rem;
+            }
+
+            .time-value {
+                font-size: 1.5rem;
+            }
+
+            .time-unit {
+                min-width: 48px;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-prompt">
+
+    <!-- ===== SPLASH / ENTRY SCREEN ===== -->
+    <div id="splash">
+        <div class="splash-star"></div>
+        <p class="splash-text">แตะเพื่อเริ่มต้นเรื่องราว ✦</p>
+    </div>
+
+    <!-- ===== BACKGROUND MUSIC ===== -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="assets/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ===== MUSIC TOGGLE BUTTON ===== -->
+    <button class="music-toggle" id="music-toggle" title="เปิด/ปิดเพลง" style="display:none">
+        <div class="music-bars paused" id="music-bars">
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </button>
+
+    <!-- ===== STARFIELD CANVAS ===== -->
+    <canvas id="starfield"></canvas>
+
+    <!-- ===== ATMOSPHERIC OVERLAYS ===== -->
+    <div id="nebula-overlay"></div>
+    <div id="galaxy-overlay"></div>
+
+    <!-- ===== SCROLL CONTENT ===== -->
+    <div id="scroll-content">
+
+        <!-- ==================== SCENE 1: STATIC VOID ==================== -->
+        <section class="scene" id="scene1" data-speed="0.3">
+            <div class="max-w-xl text-center">
+                <p class="fade-unit text-xl md:text-2xl font-extralight glow-text leading-relaxed tracking-wide mb-8"
+                    data-delay="0">
+                    เมื่อก่อน...
+                </p>
+                <p class="fade-unit text-2xl md:text-4xl font-light glow-text leading-relaxed mb-6" data-delay="200">
+                    โลกของนทีใบเล็กนิดเดียว
+                </p>
+                <p class="fade-unit text-lg md:text-xl font-extralight glow-text opacity-60 leading-relaxed"
+                    data-delay="400">
+                    กลัวการเปลี่ยนแปลง...<br>อยู่แต่ใน Comfort Zone ของตัวเอง
+                </p>
+            </div>
+            <div class="absolute bottom-10 fade-unit" data-delay="800">
+                <p class="text-sm text-white/30 tracking-widest animate-bounce">▼ เลื่อนลง ▼</p>
+            </div>
+        </section>
+
+        <!-- ==================== SCENE 2: THE PULL ==================== -->
+        <section class="scene" id="scene2" data-speed="2.5">
+            <div class="max-w-xl text-center">
+                <p class="fade-unit text-2xl md:text-3xl font-light glow-text-warm leading-relaxed mb-8" data-delay="0">
+                    จนกระทั่งเตโชเข้ามา...
+                </p>
+                <p class="fade-unit text-lg md:text-xl font-extralight glow-text-warm leading-relaxed mb-12 opacity-80"
+                    data-delay="200">
+                    ขอบคุณนะ ที่ดึงมือกันออกมา<br>ให้เจอจักรวาลที่กว้างกว่าเดิม ✨
+                </p>
+                <div class="fade-unit" data-delay="400">
+                    <!-- 📸 แทนที่ด้วยรูปคู่จริง (photo1.jpg) -->
+                    <img src="assets/images/photo1.jpg" alt="ภาพความทรงจำที่ 1" class="space-photo mx-auto"
+                        onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23111%22 width=%22600%22 height=%22400%22/><text x=%2250%25%22 y=%2245%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23555%22 font-size=%2220%22 font-family=%22Prompt%22>📸</text><text x=%2250%25%22 y=%2258%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23555%22 font-size=%2216%22 font-family=%22Prompt%22>photo1.jpg</text></svg>'" />
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SCENE 3: TURBULENCE ==================== -->
+        <section class="scene" id="scene3" data-speed="4" data-nebula="1">
+            <div class="max-w-xl text-center">
+                <p class="fade-unit text-xl md:text-2xl font-light glow-text leading-relaxed mb-8" data-delay="0">
+                    รู้ตัวนะว่าบางทีก็งี่เง่า เอาแต่ใจ...
+                </p>
+                <p class="fade-unit text-lg md:text-xl font-extralight glow-text leading-relaxed mb-8 opacity-70"
+                    data-delay="200">
+                    ผิดสัญญาไปบ้าง...<br>ทำให้ลำบากใจบ่อยๆ
+                </p>
+                <p class="fade-unit text-2xl md:text-3xl font-light glow-text-rose leading-relaxed" data-delay="400">
+                    ขอโทษนะครับ... 🥺
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== SCENE 4: THE CONSTANT ==================== -->
+        <section class="scene" id="scene4" data-speed="1.2" data-galaxy="1">
+            <div class="max-w-xl text-center">
+                <p class="fade-unit text-2xl md:text-3xl font-light glow-text-blue leading-relaxed mb-8" data-delay="0">
+                    แต่เตโชก็ยังอยู่ตรงนี้<br>ไม่เคยทิ้งนทีไปไหน
+                </p>
+                <p class="fade-unit text-lg md:text-xl font-extralight glow-text-blue leading-relaxed mb-12 opacity-80"
+                    data-delay="200">
+                    ขอบคุณที่เป็นความสบายใจ<br>และเป็นแรงดึงดูดของกันและกัน 🌌
+                </p>
+
+                <div class="fade-unit" data-delay="400">
+                    <!-- 📸 แทนที่ด้วยรูปคู่จริง (photo2.jpg) -->
+                    <img src="assets/images/photo2.jpg" alt="ภาพความทรงจำที่ 2" class="space-photo mx-auto"
+                        onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23111%22 width=%22600%22 height=%22400%22/><text x=%2250%25%22 y=%2245%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23555%22 font-size=%2220%22 font-family=%22Prompt%22>📸</text><text x=%2250%25%22 y=%2258%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23555%22 font-size=%2216%22 font-family=%22Prompt%22>photo2.jpg</text></svg>'" />
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SCENE 4.5: THINGS I LOVE ==================== -->
+        <section class="scene" id="scene4b" data-speed="1" data-galaxy="1">
+            <div class="max-w-xl text-center">
+                <p class="fade-unit text-2xl md:text-3xl font-light glow-text-warm leading-relaxed mb-10"
+                    data-delay="0">
+                    สิ่งที่ชอบในตัวเตโช... ✦
+                </p>
+                <div class="space-y-6 text-left max-w-md mx-auto">
+                    <p class="fade-unit text-lg md:text-xl font-extralight glow-text leading-relaxed opacity-90"
+                        data-delay="200">
+                        ✦ เป็นคนที่อยู่ด้วยแล้วสบายใจมาก
+                    </p>
+                    <p class="fade-unit text-lg md:text-xl font-extralight glow-text leading-relaxed opacity-90"
+                        data-delay="400">
+                        ✦ ทัศนคติของเตโชก็ดีมากๆ ได้เห็นอีกมุมมองนึง
+                    </p>
+                    <p class="fade-unit text-lg md:text-xl font-extralight glow-text leading-relaxed opacity-90"
+                        data-delay="600">
+                        ✦ เป็นคนที่ไม่ได้ตัดสินคนในตอนนั้นเลย
+                    </p>
+                    <p class="fade-unit text-lg md:text-xl font-extralight glow-text leading-relaxed opacity-90"
+                        data-delay="800">
+                        ✦ ใจกว้าง เป็นมิตร
+                    </p>
+                    <p class="fade-unit text-lg md:text-xl font-light glow-text-warm leading-relaxed mt-8"
+                        data-delay="1000">
+                        ทำให้ผมชอบมาก... 💛
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SCENE 4.75: PROMISES ==================== -->
+        <section class="scene" id="scene4c" data-speed="1" data-galaxy="1">
+            <div class="max-w-xl text-center">
+                <p class="fade-unit text-2xl md:text-3xl font-light glow-text-rose leading-relaxed mb-10"
+                    data-delay="0">
+                    คำสัญญาจากนที... 🤝
+                </p>
+                <div class="space-y-6 text-left max-w-md mx-auto">
+                    <p class="fade-unit text-lg md:text-xl font-extralight glow-text leading-relaxed opacity-90"
+                        data-delay="200">
+                        🤍 จะไม่ทำให้เสียใจอีก
+                    </p>
+                    <p class="fade-unit text-lg md:text-xl font-extralight glow-text leading-relaxed opacity-90"
+                        data-delay="400">
+                        🤍 จะอยู่ข้างๆ เสมอ ไม่ว่าจะเกิดอะไรขึ้น
+                    </p>
+                    <p class="fade-unit text-lg md:text-xl font-extralight glow-text leading-relaxed opacity-90"
+                        data-delay="600">
+                        🤍 จะเป็นคนที่เตโชพึ่งพาได้ตลอด
+                    </p>
+                    <p class="fade-unit text-lg md:text-xl font-extralight glow-text leading-relaxed opacity-90"
+                        data-delay="800">
+                        🤍 จะพัฒนาตัวเองให้ดีขึ้นเพื่อเรา
+                    </p>
+                    <p class="fade-unit text-lg md:text-xl font-extralight glow-text leading-relaxed opacity-90"
+                        data-delay="1000">
+                        🤍 จะรักเตโชทุกวัน ไม่มีวันไหนที่จะรักน้อยลง
+                    </p>
+                    <p class="fade-unit text-lg md:text-xl font-light glow-text-rose leading-relaxed mt-8"
+                        data-delay="1200">
+                        สัญญา... ด้วยหัวใจทั้งหมด 💕
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SCENE 5: FOREVER ORBIT ==================== -->
+        <section class="scene" id="scene5" data-speed="1">
+            <div class="max-w-xl text-center">
+                <p class="fade-unit text-3xl md:text-5xl font-semibold glow-text-rose leading-relaxed mb-12"
+                    data-delay="0">
+                    รักเตโชที่สุด...<br>เป็นคู่ชีวิตกันตลอดไปนะ 💕
+                </p>
+                <div class="fade-unit" data-delay="300">
+                    <button class="neon-btn neon-btn-pulse" id="btn-hyperdrive" onclick="triggerHyperdrive()">
+                        ตกลงครับ ❤️
+                    </button>
+                    <p class="btn-hint text-sm text-white/40 tracking-wider mt-4">☝️ กดตรงนี้นะ ☝️</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ===== FINALE OVERLAY ===== -->
+    <div id="finale">
+        <!-- Smooth pulsing glow orbs -->
+        <div class="finale-glow-container" id="finale-glow">
+            <div class="glow-orb glow-orb-1"></div>
+            <div class="glow-orb glow-orb-2"></div>
+            <div class="glow-orb glow-orb-3"></div>
+        </div>
+
+        <div class="text-center px-6">
+            <p class="text-5xl md:text-7xl mb-6" id="finale-emoji" style="opacity:0">💖</p>
+            <h1 class="text-3xl md:text-5xl font-semibold glow-text-rose mb-4" id="finale-title" style="opacity:0">
+                Happy Valentine's Day
+            </h1>
+            <p class="text-xl md:text-2xl font-light glow-text leading-relaxed mb-3" id="finale-sub" style="opacity:0">
+                <span id="typewriter-text"></span><span class="typewriter-cursor" id="typewriter-cursor"
+                    style="display:none"></span>
+            </p>
+            <div class="mt-6 mb-4" id="finale-counter" style="opacity:0">
+                <p class="text-xs font-light text-white/40 mb-2 tracking-wider">รักกันมาแล้ว</p>
+                <div class="time-counter glow-text-rose" id="finale-time">
+                    <div class="time-unit">
+                        <div class="time-value" id="ft-days">---</div>
+                        <div class="time-label">วัน</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-value" id="ft-hours">--</div>
+                        <div class="time-label">ชั่วโมง</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-value" id="ft-mins">--</div>
+                        <div class="time-label">นาที</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-value" id="ft-secs">--</div>
+                        <div class="time-label">วินาที</div>
+                    </div>
+                </div>
+            </div>
+            <p class="text-sm text-white/40 mt-6" id="finale-footer" style="opacity:0">
+                — with love, from นที to เตโช — <br> Valentine's Day 2026
+            </p>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+            (() => {
+                /* ===========================================================
+                   STARFIELD ENGINE — HTML5 Canvas, 60fps
+                   =========================================================== */
+                const canvas = document.getElementById('starfield');
+                const ctx = canvas.getContext('2d');
+                let W, H, cx, cy;
+
+                function resize() {
+                    W = canvas.width = window.innerWidth;
+                    H = canvas.height = window.innerHeight;
+                    cx = W / 2;
+                    cy = H / 2;
+                }
+                resize();
+                window.addEventListener('resize', resize);
+
+                // Star pool
+                const STAR_COUNT = window.innerWidth < 640 ? 600 : 1200;
+                const stars = [];
+
+                class Star {
+                    constructor() { this.reset(); }
+                    reset() {
+                        // Random position in 3D space
+                        this.x = (Math.random() - 0.5) * W * 2;
+                        this.y = (Math.random() - 0.5) * H * 2;
+                        this.z = Math.random() * W;
+                        this.pz = this.z; // previous z for streak
+                        // Colour: mostly white, occasionally warm/blue tint
+                        const roll = Math.random();
+                        if (roll < 0.08) this.hue = 220;  // blue
+                        else if (roll < 0.14) this.hue = 30;   // warm
+                        else if (roll < 0.18) this.hue = 340;  // pink
+                        else this.hue = 0;    // white
+                        this.sat = this.hue === 0 ? 0 : Math.random() * 40 + 30;
+                    }
+                }
+
+                for (let i = 0; i < STAR_COUNT; i++) stars.push(new Star());
+
+                // Current speed (controlled by scroll position)
+                const isMobile = 'ontouchstart' in window || window.innerWidth < 640;
+                let currentSpeed = isMobile ? 0.2 : 0.3;  // base
+                let targetSpeed = isMobile ? 0.2 : 0.3;
+                let hyperdriveOn = false;
+                let hyperSpeed = 0;
+                const SPEED_SMOOTH = isMobile ? 0.03 : 0.06; // slower smoothing on mobile
+                const MAX_SPEED = isMobile ? 1.2 : 999; // cap speed on mobile
+
+                function renderStars() {
+                    // Slight speed smoothing
+                    currentSpeed += (targetSpeed - currentSpeed) * SPEED_SMOOTH;
+                    const speed = hyperdriveOn ? hyperSpeed : Math.min(currentSpeed, MAX_SPEED);
+
+                    // Semi-transparent black for trailing effect
+                    ctx.fillStyle = speed > 6 ? 'rgba(0,0,0,0.15)' : 'rgba(0,0,0,0.25)';
+                    ctx.fillRect(0, 0, W, H);
+
+                    for (const s of stars) {
+                        s.pz = s.z;
+                        s.z -= speed;
+
+                        if (s.z <= 0.5) { s.reset(); s.z = W; s.pz = s.z; continue; }
+
+                        // Project
+                        const sx = (s.x / s.z) * cx + cx;
+                        const sy = (s.y / s.z) * cy + cy;
+
+                        // Previous projected position (for streak)
+                        const px = (s.x / s.pz) * cx + cx;
+                        const py = (s.y / s.pz) * cy + cy;
+
+                        // Size based on depth
+                        const r = Math.max(0, (1 - s.z / W) * 2.5);
+
+                        // Brightness based on depth
+                        const bri = Math.min(1, (1 - s.z / W) * 1.4);
+
+                        if (sx < -10 || sx > W + 10 || sy < -10 || sy > H + 10) continue;
+
+                        const col = s.hue === 0
+                            ? `rgba(255,255,255,${bri})`
+                            : `hsla(${s.hue},${s.sat}%,${70 + bri * 20}%,${bri})`;
+
+                        if (speed > 2) {
+                            // Draw streak
+                            ctx.beginPath();
+                            ctx.moveTo(px, py);
+                            ctx.lineTo(sx, sy);
+                            ctx.strokeStyle = col;
+                            ctx.lineWidth = r * 0.8;
+                            ctx.stroke();
+                        } else {
+                            // Draw dot
+                            ctx.beginPath();
+                            ctx.arc(sx, sy, r, 0, Math.PI * 2);
+                            ctx.fillStyle = col;
+                            ctx.fill();
+                        }
+                    }
+
+                    requestAnimationFrame(renderStars);
+                }
+                renderStars();
+
+                /* ===========================================================
+                   SCROLL CONTROLLER
+                   =========================================================== */
+                const scenes = document.querySelectorAll('.scene');
+                const nebulaO = document.getElementById('nebula-overlay');
+                const galaxyO = document.getElementById('galaxy-overlay');
+
+                function onScroll() {
+                    if (hyperdriveOn) return;
+
+                    const scrollY = window.scrollY;
+                    const vh = window.innerHeight;
+
+                    // Determine which scene is most in view
+                    let activeScene = null;
+                    let maxVisible = 0;
+
+                    scenes.forEach(sc => {
+                        const rect = sc.getBoundingClientRect();
+                        const visible = Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
+                        if (visible > maxVisible) {
+                            maxVisible = visible;
+                            activeScene = sc;
+                        }
+                    });
+
+                    // Set star speed from data attribute
+                    if (activeScene) {
+                        const sceneSpeed = parseFloat(activeScene.dataset.speed) || 0.5;
+                        targetSpeed = isMobile ? Math.min(sceneSpeed, MAX_SPEED) : sceneSpeed;
+
+                        // Nebula overlay
+                        nebulaO.style.opacity = activeScene.dataset.nebula ? '1' : '0';
+                        // Galaxy overlay
+                        galaxyO.style.opacity = activeScene.dataset.galaxy ? '1' : '0';
+                    }
+
+                    // Fade units visibility
+                    document.querySelectorAll('.fade-unit').forEach(el => {
+                        const rect = el.getBoundingClientRect();
+                        const enter = rect.top < vh * 0.85;
+                        const exit = rect.bottom < vh * 0.05;
+
+                        if (enter && !exit) {
+                            el.classList.add('visible');
+                            el.classList.remove('fade-out');
+                        } else if (exit) {
+                            el.classList.remove('visible');
+                            el.classList.add('fade-out');
+                        } else {
+                            el.classList.remove('visible', 'fade-out');
+                        }
+                    });
+                }
+
+                window.addEventListener('scroll', onScroll, { passive: true });
+
+                // Initial trigger
+                setTimeout(onScroll, 100);
+                // Also trigger fade for scene1 items on load
+                setTimeout(() => {
+                    document.querySelectorAll('#scene1 .fade-unit').forEach((el, i) => {
+                        const delay = parseInt(el.dataset.delay) || 0;
+                        setTimeout(() => el.classList.add('visible'), 600 + delay);
+                    });
+                }, 200);
+
+                /* ===========================================================
+                   HYPERDRIVE — on commit button click
+                   =========================================================== */
+                window.triggerHyperdrive = function () {
+                    const btn = document.getElementById('btn-hyperdrive');
+                    btn.style.pointerEvents = 'none';
+                    btn.style.opacity = '0.5';
+
+                    hyperdriveOn = true;
+                    hyperSpeed = currentSpeed;
+
+                    // Nebula/galaxy off
+                    nebulaO.style.opacity = '0';
+                    galaxyO.style.opacity = '0';
+
+                    // Accelerate stars
+                    function accel() {
+                        if (hyperSpeed < 80) {
+                            hyperSpeed += 1.5;
+                            requestAnimationFrame(accel);
+                        } else {
+                            // Flash white then show finale
+                            const flash = document.createElement('div');
+                            flash.style.cssText = 'position:fixed;inset:0;background:#fff;z-index:99;opacity:0;pointer-events:none;transition:opacity 0.4s';
+                            document.body.appendChild(flash);
+
+                            requestAnimationFrame(() => {
+                                flash.style.opacity = '1';
+                                setTimeout(() => {
+                                    // Show finale
+                                    const finale = document.getElementById('finale');
+                                    finale.classList.add('show');
+                                    hyperSpeed = 0.5; // calm
+
+                                    flash.style.opacity = '0';
+                                    setTimeout(() => flash.remove(), 500);
+
+                                    // Fade in finale elements
+                                    const ids = ['finale-emoji', 'finale-title', 'finale-sub', 'finale-counter', 'finale-footer'];
+                                    ids.forEach((id, i) => {
+                                        const el = document.getElementById(id);
+                                        setTimeout(() => {
+                                            el.style.transition = 'opacity 1s ease, transform 1s ease';
+                                            el.style.opacity = '1';
+                                            el.style.transform = 'translateY(0)';
+                                            // Start typewriter when finale-sub fades in
+                                            if (id === 'finale-sub') startTypewriter();
+                                        }, i * 400 + 200);
+                                        el.style.transform = 'translateY(20px)';
+                                    });
+
+                                    // Start pulsing glow
+                                    document.getElementById('finale-glow').classList.add('active');
+                                }, 600);
+                            });
+                        }
+                    }
+
+                    // Small delay then go
+                    setTimeout(accel, 100);
+
+                    // Hide scroll content
+                    setTimeout(() => {
+                        document.getElementById('scroll-content').style.opacity = '0';
+                        document.getElementById('scroll-content').style.transition = 'opacity 1s';
+                    }, 800);
+                };
+
+                /* ===========================================================
+                   BACKGROUND MUSIC CONTROLLER
+                   =========================================================== */
+                const audio = document.getElementById('bg-music');
+                const musicBtn = document.getElementById('music-toggle');
+                const musicBars = document.getElementById('music-bars');
+                let musicStarted = false;
+                let musicPlaying = false;
+
+                function playMusic() {
+                    audio.volume = 0;
+                    audio.currentTime = 22; // เริ่มเพลงที่วินาทีที่ 30
+                    audio.play().then(() => {
+                        musicPlaying = true;
+                        musicStarted = true;
+                        musicBars.classList.remove('paused');
+                        musicBtn.classList.add('playing');
+                        // Fade volume in
+                        let vol = 0;
+                        const fadeIn = setInterval(() => {
+                            vol += 0.02;
+                            if (vol >= 0.5) { vol = 0.5; clearInterval(fadeIn); }
+                            audio.volume = vol;
+                        }, 50);
+                    }).catch(() => { /* autoplay blocked, user will click toggle */ });
+                }
+
+                function toggleMusic() {
+                    if (!musicStarted) {
+                        playMusic();
+                    } else if (musicPlaying) {
+                        audio.pause();
+                        musicPlaying = false;
+                        musicBars.classList.add('paused');
+                        musicBtn.classList.remove('playing');
+                    } else {
+                        audio.play();
+                        musicPlaying = true;
+                        musicBars.classList.remove('paused');
+                        musicBtn.classList.add('playing');
+                    }
+                }
+
+                musicBtn.addEventListener('click', toggleMusic);
+
+                // ===== SPLASH SCREEN — click to enter + start music =====
+                const splash = document.getElementById('splash');
+                document.body.style.overflow = 'hidden'; // lock scroll until enter
+
+                splash.addEventListener('click', () => {
+                    // Start music immediately
+                    playMusic();
+                    // Show music toggle
+                    musicBtn.style.display = 'flex';
+                    // Fade out splash
+                    splash.classList.add('hide');
+                    // Unlock scroll
+                    document.body.style.overflow = '';
+                    // Remove splash after animation
+                    setTimeout(() => splash.remove(), 1200);
+                    // Trigger scene1 fade-ins
+                    document.querySelectorAll('#scene1 .fade-unit').forEach((el, i) => {
+                        const delay = parseInt(el.dataset.delay) || 0;
+                        setTimeout(() => el.classList.add('visible'), 400 + delay);
+                    });
+                }, { once: true });
+                splash.addEventListener('touchstart', () => splash.click(), { once: true, passive: true });
+
+                /* ===========================================================
+                   REAL-TIME RELATIONSHIP COUNTER
+                   วันเริ่มคบ: 5 พฤศจิกายน 2025 (พ.ศ. 2568)
+                   =========================================================== */
+                const START_DATE = new Date(2025, 10, 5); // Month is 0-indexed: 10 = November
+
+                function updateCounter() {
+                    const now = new Date();
+                    const diff = now - START_DATE;
+
+                    const totalSecs = Math.floor(diff / 1000);
+                    const days = Math.floor(totalSecs / 86400);
+                    const hours = Math.floor((totalSecs % 86400) / 3600);
+                    const mins = Math.floor((totalSecs % 3600) / 60);
+                    const secs = totalSecs % 60;
+
+                    // Finale counter
+                    const d2 = document.getElementById('ft-days');
+                    if (d2) {
+                        d2.textContent = days;
+                        document.getElementById('ft-hours').textContent = String(hours).padStart(2, '0');
+                        document.getElementById('ft-mins').textContent = String(mins).padStart(2, '0');
+                        document.getElementById('ft-secs').textContent = String(secs).padStart(2, '0');
+                    }
+                }
+
+                updateCounter();
+                setInterval(updateCounter, 1000);
+
+
+                /* ===========================================================
+                   TYPEWRITER EFFECT — for finale sub text
+                   =========================================================== */
+                function startTypewriter() {
+                    const fullText = 'นทีจะรักเตโชตลอดไป 🥰';
+                    const target = document.getElementById('typewriter-text');
+                    const cursor = document.getElementById('typewriter-cursor');
+                    cursor.style.display = 'inline-block';
+                    let idx = 0;
+
+                    function typeChar() {
+                        if (idx < fullText.length) {
+                            target.textContent += fullText[idx];
+                            idx++;
+                            setTimeout(typeChar, 100 + Math.random() * 60);
+                        } else {
+                            // Hide cursor after typing finishes
+                            setTimeout(() => {
+                                cursor.style.animation = 'none';
+                                cursor.style.opacity = '0';
+                                cursor.style.transition = 'opacity 0.5s';
+                            }, 1500);
+                        }
+                    }
+
+                    // Small delay before starting
+                    setTimeout(typeChar, 400);
+                }
+
+            })();
+    </script>
+</body>
+
+</html>
